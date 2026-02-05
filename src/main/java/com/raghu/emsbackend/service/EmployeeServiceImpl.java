@@ -25,9 +25,9 @@ public class EmployeeServiceImpl implements EmployeeService {
     private EmployeeRepository employeeRepository;
 
     @Override
-    public Long saveEmployee(EmployeeDto employeeDto) {
+    public EmployeeDto saveEmployee(EmployeeDto employeeDto) {
         Employee saveEemployee = employeeRepository.save(EmployeeMapper.mapToEmployee(employeeDto));
-        return saveEemployee.getId();
+        return EmployeeMapper.mapToEmployeeDto(saveEemployee);
     }
 
     @Override

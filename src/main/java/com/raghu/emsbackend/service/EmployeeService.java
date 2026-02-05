@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface EmployeeService {
 
-   Long  saveEmployee(EmployeeDto employeeDto);
+   EmployeeDto  saveEmployee(EmployeeDto employeeDto);
    EmployeeDto findEmployeeById(Long id);
    List<EmployeeDto> findAllEmployees();
    EmployeeDto updateEmployee(EmployeeDto employeeDto, Long id);

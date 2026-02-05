@@ -3,6 +3,8 @@ package com.raghu.emsbackend.controller;
 import com.raghu.emsbackend.dto.EmployeeDto;
 import com.raghu.emsbackend.service.EmployeeService;
 import lombok.AllArgsConstructor;
+import org.springframework.hateoas.Link;
+import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,9 +19,15 @@ public class EmployeeController {
     private final EmployeeService employeeService;
 
     @PostMapping("/create")
-    public ResponseEntity<?> saveEmployee(@RequestBody EmployeeDto employeeDto) {
-        Long empId = employeeService.saveEmployee(employeeDto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(empId);
+    public ResponseEntity<EmployeeDto> saveEmployee(@RequestBody EmployeeDto employeeDto) {
+        EmployeeDto response = employeeService.saveEmployee(employeeDto);
+        Link link= WebMvcLinkBuilder.linkTo(EmployeeController.class)
+                .slash("/read")
+                .slash(response.getId())
+                .withRel("read")
+                .withType("GET");
+        response.add(link);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
     @GetMapping("/read/{empId}")
     public ResponseEntity<EmployeeDto> getEmployeeById(@PathVariable Long empId) {
